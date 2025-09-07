@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Creative Dashboard - Your Personal Creative Suite</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Login Screen -->
+    <div id="loginScreen" class="login-screen">
+        <div class="login-container">
+            <div class="login-header">
+                <h1>Creative Dashboard</h1>
+                <p>Your Personal Creative Suite</p>
+            </div>
+            <form id="loginForm" class="login-form">
+                <div class="form-group">
+                    <label class="form-label" for="username">Username</label>
+                    <input type="text" id="username" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="password">Password</label>
+                    <input type="password" id="password" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="rememberMe"> Remember me
+                    </label>
+                </div>
+                <button type="submit" class="btn btn--primary btn--full-width">Login</button>
+                <p class="login-hint">First time? Just enter any username and password to create your account.</p>
+            </form>
+        </div>
+    </div>
+
+    <!-- Main Application -->
+    <div id="mainApp" class="main-app hidden">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="header-content">
+                <h1 class="app-title">Creative Dashboard</h1>
+                <div class="header-actions">
+                    <span id="userInfo" class="user-info"></span>
+                    <button id="logoutBtn" class="btn btn--outline btn--sm">Logout</button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Navigation Tabs -->
+        <nav class="nav-tabs">
+            <button class="nav-tab active" data-tab="home">Home</button>
+            <button class="nav-tab" data-tab="creative">Creative</button>
+            <button class="nav-tab" data-tab="settings">Settings</button>
+        </nav>
+
+        <!-- Tab Content -->
+        <main class="tab-content">
+            <!-- HOME TAB -->
+            <div id="homeTab" class="tab-pane active">
+                <div class="dashboard-grid">
+                    <!-- Weather Widget -->
+                    <div class="widget weather-widget">
+                        <h3>Weather</h3>
+                        <div class="weather-info">
+                            <div class="weather-main">
+                                <span class="temperature">27°C</span>
+                                <span class="condition">Partly Cloudy</span>
+                            </div>
+                            <div class="weather-details">
+                                <span>Humidity: 70%</span>
+                                <span>Wind: 15 km/h</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Tasks Widget -->
+                    <div class="widget tasks-widget">
+                        <div class="widget-header">
+                            <h3>Tasks</h3>
+                            <button id="addTaskBtn" class="btn btn--primary btn--sm">Add Task</button>
+                        </div>
+                        <div id="tasksList" class="tasks-list"></div>
+                    </div>
+
+                    <!-- Quick Notes Widget -->
+                    <div class="widget notes-widget">
+                        <div class="widget-header">
+                            <h3>Quick Notes</h3>
+                            <button id="addNoteBtn" class="btn btn--primary btn--sm">Add Note</button>
+                        </div>
+                        <div id="notesList" class="notes-list"></div>
+                    </div>
+
+                    <!-- Personal Finance Widget -->
+                    <div class="widget finance-widget">
+                        <div class="widget-header">
+                            <h3>Personal Finance</h3>
+                            <button id="addExpenseBtn" class="btn btn--primary btn--sm">Add Expense</button>
+                        </div>
+                        <div class="finance-overview">
+                            <div class="budget-summary">
+                                <div class="budget-item">
+                                    <span class="label">Monthly Budget:</span>
+                                    <span class="value" id="monthlyBudget">₹50,000</span>
+                                </div>
+                                <div class="budget-item">
+                                    <span class="label">Spent This Month:</span>
+                                    <span class="value" id="spentThisMonth">₹32,500</span>
+                                </div>
+                                <div class="budget-item">
+                                    <span class="label">Remaining:</span>
+                                    <span class="value" id="remainingBudget">₹17,500</span>
+                                </div>
+                            </div>
+                            <div class="savings-section">
+                                <h4>Savings Opportunities</h4>
+                                <div id="savingsSuggestions" class="savings-suggestions"></div>
+                            </div>
+                            <button id="manageFinanceBtn" class="btn btn--secondary">Manage Finances</button>
+                        </div>
+                    </div>
+
+                    <!-- Health & Fitness Widget -->
+                    <div class="widget health-widget">
+                        <div class="widget-header">
+                            <h3>Health & Fitness</h3>
+                            <button id="updateHealthBtn" class="btn btn--primary btn--sm">Update</button>
+                        </div>
+                        <div class="health-overview">
+                            <div class="health-metric">
+                                <span class="metric-label">Steps Today:</span>
+                                <span class="metric-value" id="dailySteps">7,500</span>
+                                <span class="metric-goal">/ 10,000</span>
+                            </div>
+                            <div class="health-metric">
+                                <span class="metric-label">Water:</span>
+                                <span class="metric-value" id="waterIntake">6</span>
+                                <span class="metric-goal">/ 8 glasses</span>
+                            </div>
+                            <div class="health-metric">
+                                <span class="metric-label">Sleep:</span>
+                                <span class="metric-value" id="sleepHours">6.5</span>
+                                <span class="metric-goal">/ 8 hours</span>
+                            </div>
+                            <button id="healthStatsBtn" class="btn btn--secondary">View Stats</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CREATIVE TAB -->
+            <div id="creativeTab" class="tab-pane">
+                <div class="creative-dashboard">
+                    <!-- Story Ideas Section -->
+                    <div class="creative-section">
+                        <div class="section-header">
+                            <h3>Story Ideas</h3>
+                            <button id="addStoryBtn" class="btn btn--primary">Add Story</button>
+                        </div>
+                        <div id="storiesList" class="stories-grid"></div>
+                    </div>
+
+                    <!-- Scripts Section -->
+                    <div class="creative-section">
+                        <div class="section-header">
+                            <h3>Scripts</h3>
+                            <button id="addScriptBtn" class="btn btn--primary">New Script</button>
+                        </div>
+                        <div id="scriptsList" class="scripts-list"></div>
+                    </div>
+
+                    <!-- Characters Section -->
+                    <div class="creative-section">
+                        <div class="section-header">
+                            <h3>Characters</h3>
+                            <button id="addCharacterBtn" class="btn btn--primary">Add Character</button>
+                        </div>
+                        <div id="charactersList" class="characters-grid"></div>
+                    </div>
+
+                    <!-- Locations Section -->
+                    <div class="creative-section">
+                        <div class="section-header">
+                            <h3>Locations</h3>
+                            <button id="addLocationBtn" class="btn btn--primary">Add Location</button>
+                        </div>
+                        <div id="locationsList" class="locations-grid"></div>
+                    </div>
+
+                    <!-- Writing Stats -->
+                    <div class="creative-section">
+                        <h3>Writing Stats</h3>
+                        <div class="writing-stats">
+                            <div class="stat-item">
+                                <span class="stat-value" id="wordsToday">320</span>
+                                <span class="stat-label">Words Today</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-value" id="currentStreak">4</span>
+                                <span class="stat-label">Day Streak</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-value" id="totalWords">15,600</span>
+                                <span class="stat-label">Total Words</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SETTINGS TAB -->
+            <div id="settingsTab" class="tab-pane">
+                <div class="settings-container">
+                    <div class="settings-section">
+                        <h3>Appearance</h3>
+                        <div class="setting-item">
+                            <label class="form-label">Theme</label>
+                            <select id="themeSelect" class="form-control">
+                                <option value="light">Light</option>
+                                <option value="dark">Dark</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="settings-section">
+                        <h3>Writing Preferences</h3>
+                        <div class="setting-item">
+                            <label class="form-label">Daily Writing Goal (words)</label>
+                            <input type="number" id="writingGoal" class="form-control" value="500">
+                        </div>
+                        <div class="setting-item">
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="writingReminders"> Enable writing reminders
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="settings-section">
+                        <h3>Data Management</h3>
+                        <div class="setting-actions">
+                            <button id="exportDataBtn" class="btn btn--secondary">Export Data</button>
+                            <button id="importDataBtn" class="btn btn--secondary">Import Data</button>
+                            <input type="file" id="importFile" accept=".json" style="display: none;">
+                        </div>
+                    </div>
+
+                    <div class="settings-section">
+                        <h3>Account</h3>
+                        <div class="setting-actions">
+                            <button id="changePasswordBtn" class="btn btn--outline">Change Password</button>
+                            <button id="clearDataBtn" class="btn btn--outline" style="color: var(--color-error);">Clear All Data</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Modals -->
+    <!-- Task Modal -->
+    <div id="taskModal" class="modal hidden">
+        <div class="modal-overlay"></div>
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="taskModalTitle">Add Task</h3>
+                <button class="modal-close">&times;</button>
+            </div>
+            <form id="taskForm" class="modal-body">
+                <div class="form-group">
+                    <label class="form-label">Title</label>
+                    <input type="text" id="taskTitle" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Category</label>
+                    <select id="taskCategory" class="form-control">
+                        <option value="Personal">Personal</option>
+                        <option value="Work">Work</option>
+                        <option value="Health">Health</option>
+                        <option value="Creative">Creative</option>
+                        <option value="Learning">Learning</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Priority</label>
+                    <select id="taskPriority" class="form-control">
+                        <option value="Low">Low</option>
+                        <option value="Medium">Medium</option>
+                        <option value="High">High</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Due Date</label>
+                    <input type="date" id="taskDue" class="form-control">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Notes</label>
+                    <textarea id="taskNotes" class="form-control" rows="3"></textarea>
+                </div>
+            </form>
+            <div class="modal-footer">
+                <button type="button" class="btn btn--outline" id="cancelTask">Cancel</button>
+                <button type="submit" form="taskForm" class="btn btn--primary" id="saveTask">Save</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Note Modal -->
+    <div id="noteModal" class="modal hidden">
+        <div class="modal-overlay"></div>
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="noteModalTitle">Add Note</h3>
+                <button class="modal-close">&times;</button>
+            </div>
+            <form id="noteForm" class="modal-body">
+                <div class="form-group">
+                    <label class="form-label">Content</label>
+                    <textarea id="noteContent" class="form-control" rows="4" required></textarea>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Category</label>
+                    <select id="noteCategory" class="form-control">
+                        <option value="general">General</option>
+                        <option value="story_idea">Story Idea</option>
+                        <option value="character">Character</option>
+                        <option value="location">Location</option>
+                    </select>
+                </div>
+            </form>
+            <div class="modal-footer">
+                <button type="button" class="btn btn--outline" id="cancelNote">Cancel</button>
+                <button type="submit" form="noteForm" class="btn btn--primary" id="saveNote">Save</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Story Modal -->
+    <div id="storyModal" class="modal hidden">
+        <div class="modal-overlay"></div>
+        <div class="modal-content large-modal">
+            <div class="modal-header">
+                <h3 id="storyModalTitle">Add Story</h3>
+                <button class="modal-close">&times;</button>
+            </div>
+            <form id="storyForm" class="modal-body">
+                <div class="form-group">
+                    <label class="form-label">Title</label>
+                    <input type="text" id="storyTitle" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Genre</label>
+                    <input type="text" id="storyGenre" class="form-control" placeholder="e.g., Drama/Thriller">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Logline</label>
+                    <textarea id="storyLogline" class="form-control" rows="2" placeholder="One sentence summary of your story"></textarea>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Status</label>
+                    <select id="storyStatus" class="form-control">
+                        <option value="Concept">Concept</option>
+                        <option value="Treatment">Treatment</option>
+                        <option value="Outline">Outline</option>
+                        <option value="Script">Script</option>
+                        <option value="Production">Production</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Notes</label>
+                    <textarea id="storyNotes" class="form-control" rows="3"></textarea>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Tags (comma separated)</label>
+                    <input type="text" id="storyTags" class="form-control" placeholder="tech, thriller, modern">
+                </div>
+            </form>
+            <div class="modal-footer">
+                <button type="button" class="btn btn--outline" id="cancelStory">Cancel</button>
+                <button type="submit" form="storyForm" class="btn btn--primary" id="saveStory">Save</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Script Editor Modal -->
+    <div id="scriptModal" class="modal hidden">
+        <div class="modal-overlay"></div>
+        <div class="modal-content fullscreen-modal">
+            <div class="modal-header">
+                <h3 id="scriptModalTitle">Script Editor</h3>
+                <div class="script-toolbar">
+                    <button type="button" id="boldBtn" class="toolbar-btn">B</button>
+                    <button type="button" id="italicBtn" class="toolbar-btn">I</button>
+                    <button type="button" id="headerBtn" class="toolbar-btn">H</button>
+                    <span class="word-count">Words: <span id="wordCount">0</span></span>
+                </div>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body script-editor-body">
+                <div class="script-sidebar">
+                    <h4>Outline</h4>
+                    <textarea id="scriptOutline" class="form-control" rows="10" placeholder="Write your script outline here..."></textarea>
+                    <h4>Notes</h4>
+                    <textarea id="scriptNotes" class="form-control" rows="5" placeholder="Script notes..."></textarea>
+                </div>
+                <div class="script-main">
+                    <div id="scriptEditor" class="script-content" contenteditable="true" placeholder="Start writing your script here...
+
+FADE IN:
+
+EXT. LOCATION - DAY
+
+Your story begins here..."></div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn--outline" id="closeScript">Close</button>
+                <button type="button" class="btn btn--primary" id="saveScript">Save Script</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Character Modal -->
+    <div id="characterModal" class="modal hidden">
+        <div class="modal-overlay"></div>
+        <div class="modal-content large-modal">
+            <div class="modal-header">
+                <h3 id="characterModalTitle">Add Character</h3>
+                <button class="modal-close">&times;</button>
+            </div>
+            <form id="characterForm" class="modal-body">
+                <div class="form-group">
+                    <label class="form-label">Name</label>
+                    <input type="text" id="characterName" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Age</label>
+                    <input type="number" id="characterAge" class="form-control">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Occupation</label>
+                    <input type="text" id="characterOccupation" class="form-control">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Description</label>
+                    <textarea id="characterDescription" class="form-control" rows="2" placeholder="One-line character description"></textarea>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Backstory</label>
+                    <textarea id="characterBackstory" class="form-control" rows="3"></textarea>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Personality Traits</label>
+                    <input type="text" id="characterTraits" class="form-control" placeholder="Comma separated traits">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Dialogue Style</label>
+                    <input type="text" id="characterDialogue" class="form-control" placeholder="How does this character speak?">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Character Arc</label>
+                    <textarea id="characterArc" class="form-control" rows="2" placeholder="Character's journey through the story"></textarea>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Connected Stories</label>
+                    <select id="characterStories" class="form-control" multiple>
+                        <!-- Populated dynamically -->
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Notes</label>
+                    <textarea id="characterNotes" class="form-control" rows="3"></textarea>
+                </div>
+            </form>
+            <div class="modal-footer">
+                <button type="button" class="btn btn--outline" id="cancelCharacter">Cancel</button>
+                <button type="submit" form="characterForm" class="btn btn--primary" id="saveCharacter">Save</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Finance Modal -->
+    <div id="financeModal" class="modal hidden">
+        <div class="modal-overlay"></div>
+        <div class="modal-content large-modal">
+            <div class="modal-header">
+                <h3>Financial Management</h3>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="finance-tabs">
+                    <button class="finance-tab active" data-tab="overview">Overview</button>
+                    <button class="finance-tab" data-tab="transactions">Transactions</button>
+                    <button class="finance-tab" data-tab="savings">Savings</button>
+                </div>
+                <div class="finance-content">
+                    <div id="financeOverview" class="finance-pane active">
+                        <div id="categoriesBreakdown" class="categories-grid"></div>
+                    </div>
+                    <div id="financeTransactions" class="finance-pane">
+                        <div class="transactions-header">
+                            <h4>Recent Transactions</h4>
+                            <button id="addTransactionBtn" class="btn btn--primary btn--sm">Add Transaction</button>
+                        </div>
+                        <div id="transactionsList" class="transactions-list"></div>
+                    </div>
+                    <div id="financeSavings" class="finance-pane">
+                        <div class="savings-calculator">
+                            <h4>Savings Calculator</h4>
+                            <div id="savingsAnalysis" class="savings-analysis"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn--outline" id="closeFinance">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Auto-save indicator -->
+    <div id="autoSaveIndicator" class="auto-save-indicator hidden">
+        <span>Saved</span>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
